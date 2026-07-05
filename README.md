@@ -26,7 +26,7 @@ This project is a prime example of high-velocity **Vibe Coding**, put together a
 * **Framework:** Next.js 15 (App Router)
 * **Styling:** Tailwind CSS + Lucide Icons
 * **Language:** TypeScript
-* **Development Environment:** Cursor AI (Agent Mode)
+* **Development Environment:** Pycharm
 * **Planned Backend:** Supabase (for real-time PostgreSQL database synchronization)
 
 ---
