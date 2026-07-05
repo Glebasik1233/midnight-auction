@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🌕 Midnight Auction 
 
-## Getting Started
+> An exclusive, high-concept AI-art marketplace accessible **strictly during the Full Moon**. Built with passion, powered by AI, and designed to leverage artificial scarcity and FOMO marketing.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🌌 The Concept
+Why keep a store open 24/7 when you can create a lunar event? **Midnight Auction** is a web application that calculates the current moon phase in real-time. 
+* **When the moon is waning/waxing:** Users hit a gorgeous, deeply immersive cinematic lockscreen with a countdown timer, driving anticipation and email subscriptions.
+* **When the moon is FULL:** The gateway opens. Users gain 24-hour access to a neon-cyberpunk auction floor where unique AI-generated assets are put up for bidding.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Current Features (MVP Phase)
+* **Real-time Moon Phase Engine:** Automatic calculation of lunar cycles to restrict/grant site access.
+* **Futuristic Vercel/Linear Style UI:** Deep space themes, custom CSS/Tailwind animated moon glow, and razor-sharp layouts.
+* **Smart Countdown:** High-performance tick-rate countdown timer capturing the exact milliseconds until the next full moon.
+* **Secret Developer Mode:** A hidden override switch (`fixed` bottom-right toggle) built purely for agile testing of the auction dashboard layout.
+* **Simulated Live Bidding:** Reactive state-driven bidding floor with automated bot-competitors to stress-test UI feedback and user retention triggers.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🛠 Tech Stack
+This project is a prime example of high-velocity **Vibe Coding**, put together autonomously using Next.js and advanced AI assistants.
 
-To learn more about Next.js, take a look at the following resources:
+* **Framework:** Next.js 15 (App Router)
+* **Styling:** Tailwind CSS + Lucide Icons
+* **Language:** TypeScript
+* **Development Environment:** Cursor AI (Agent Mode)
+* **Planned Backend:** Supabase (for real-time PostgreSQL database synchronization)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📦 Local Installation & Setup
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Clone the repository:**
+   ```bash
+   git clone [https://github.com/YOUR_USERNAME/midnight-auction.git](https://github.com/YOUR_USERNAME/midnight-auction.git)
+   cd midnight-auction
