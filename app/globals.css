@@ -1,0 +1,842 @@
+@import "tailwindcss";
+
+:root {
+  --cosmos-deep: #000000;
+  --moon-silver: #e4e4e7;
+  --moon-glow: rgba(228, 228, 231, 0.12);
+  --accent-glow: rgba(255, 255, 255, 0.06);
+}
+
+body {
+  background: var(--cosmos-deep);
+  color: #fafafa;
+}
+
+/* ── Lock screen atmosphere ── */
+
+.lock-screen {
+  background: #000;
+}
+
+.lock-screen__bg {
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 38%,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(161, 161, 170, 0.04) 22%,
+    rgba(63, 63, 70, 0.02) 40%,
+    transparent 68%
+  );
+}
+
+.lock-screen__grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 20%, transparent 75%);
+}
+
+.lock-screen__vignette {
+  background: radial-gradient(
+    ellipse 120% 100% at 50% 50%,
+    transparent 40%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+}
+
+/* ── CSS moon ── */
+
+.moon-scene {
+  position: relative;
+  width: 9rem;
+  height: 9rem;
+  animation: moon-float 8s ease-in-out infinite;
+}
+
+.moon-scene__aura {
+  position: absolute;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.moon-scene__aura--outer {
+  width: 280%;
+  height: 280%;
+  background: radial-gradient(
+    circle,
+    rgba(228, 228, 231, 0.14) 0%,
+    rgba(161, 161, 170, 0.06) 30%,
+    transparent 65%
+  );
+  filter: blur(28px);
+  animation: aura-breathe 6s ease-in-out infinite;
+}
+
+.moon-scene__aura--mid {
+  width: 190%;
+  height: 190%;
+  background: radial-gradient(
+    circle,
+    rgba(244, 244, 245, 0.18) 0%,
+    rgba(212, 212, 216, 0.08) 45%,
+    transparent 70%
+  );
+  filter: blur(14px);
+  animation: aura-breathe 6s ease-in-out infinite 0.5s;
+}
+
+.moon-scene__aura--inner {
+  width: 130%;
+  height: 130%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.25) 0%,
+    transparent 70%
+  );
+  filter: blur(6px);
+}
+
+.moon-scene__body {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 62% 38%, rgba(255, 255, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 35% 30%, #fafafa 0%, #e4e4e7 35%, #a1a1aa 72%, #71717a 100%);
+  box-shadow:
+    0 0 40px rgba(228, 228, 231, 0.35),
+    0 0 80px rgba(161, 161, 170, 0.15),
+    inset -8px -10px 24px rgba(63, 63, 70, 0.45),
+    inset 4px 4px 16px rgba(255, 255, 255, 0.25);
+}
+
+.moon-scene__shine {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse 50% 40% at 38% 32%,
+    rgba(255, 255, 255, 0.5) 0%,
+    transparent 60%
+  );
+  animation: moon-shimmer 10s ease-in-out infinite;
+}
+
+.moon-scene__crater {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 40% 35%,
+    rgba(113, 113, 122, 0.15) 0%,
+    rgba(82, 82, 91, 0.35) 100%
+  );
+  box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.moon-scene__crater--1 {
+  width: 18%;
+  height: 18%;
+  top: 28%;
+  left: 22%;
+}
+
+.moon-scene__crater--2 {
+  width: 12%;
+  height: 12%;
+  top: 52%;
+  left: 38%;
+}
+
+.moon-scene__crater--3 {
+  width: 10%;
+  height: 10%;
+  top: 38%;
+  left: 58%;
+}
+
+.moon-scene__crater--4 {
+  width: 14%;
+  height: 14%;
+  top: 62%;
+  left: 58%;
+}
+
+/* ── Countdown ── */
+
+.countdown-block {
+  width: 100%;
+  max-width: 36rem;
+}
+
+.countdown-block__digits {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #fafafa;
+  text-shadow:
+    0 0 40px rgba(255, 255, 255, 0.12),
+    0 0 80px rgba(161, 161, 170, 0.08);
+}
+
+.countdown-block__segment {
+  min-width: 2.1ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-block__segment--seconds {
+  color: rgba(255, 255, 255, 0.85);
+  animation: seconds-pulse 1s ease-in-out infinite;
+}
+
+.countdown-block__colon {
+  color: rgba(255, 255, 255, 0.25);
+  font-weight: 200;
+  padding: 0 0.1rem;
+  animation: colon-blink 2s ease-in-out infinite;
+}
+
+.countdown-block__labels {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  margin-top: 0.85rem;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.countdown-block__label {
+  min-width: 2.1ch;
+  text-align: center;
+}
+
+.countdown-block__label-gap {
+  width: 0.55rem;
+  padding: 0 0.1rem;
+}
+
+/* ── Access form ── */
+
+.access-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.access-form__field {
+  position: relative;
+}
+
+.access-form__field::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 0.75rem;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.02)
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.access-form__field:focus-within::before {
+  opacity: 1;
+}
+
+.access-form__input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.875rem 1rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: #fafafa;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.35s ease,
+    transform 0.3s ease;
+}
+
+.access-form__input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.access-form__input:focus {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 0 0 4px rgba(255, 255, 255, 0.04),
+    0 0 32px rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.access-form__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.875rem 1.25rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: #fafafa;
+  cursor: pointer;
+  transition:
+    border-color 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.25s ease;
+}
+
+.access-form__button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 65%
+  );
+  translate: -120% 0;
+  transition: translate 0.55s ease;
+}
+
+.access-form__button:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 0 24px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transform: translateY(-2px);
+}
+
+.access-form__button:hover::before {
+  translate: 120% 0;
+}
+
+.access-form__button:active {
+  transform: translateY(0);
+}
+
+.access-form__success {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 1rem 1.25rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ── Auction screen (shared cosmos) ── */
+
+.cosmos-bg {
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.06), transparent 45%),
+    linear-gradient(180deg, #000 0%, #050505 50%, #000 100%);
+}
+
+.moon-glow {
+  background: radial-gradient(
+    circle,
+    rgba(228, 228, 231, 0.2) 0%,
+    rgba(161, 161, 170, 0.08) 35%,
+    transparent 70%
+  );
+  filter: blur(8px);
+  animation: aura-breathe 6s ease-in-out infinite;
+}
+
+/* ── Animations ── */
+
+@keyframes moon-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes aura-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    scale: 1;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+
+@keyframes moon-shimmer {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes colon-blink {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes seconds-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ── Auction dashboard ── */
+
+.auction-dashboard {
+  background: #000;
+}
+
+.auction-dashboard__bg {
+  background:
+    radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      rgba(52, 211, 153, 0.07) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 80% 100%,
+      rgba(255, 255, 255, 0.03) 0%,
+      transparent 50%
+    ),
+    #000;
+}
+
+.auction-dashboard__grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(180deg, black 0%, transparent 100%);
+}
+
+.auction-header__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.auction-header__eyebrow {
+  margin-bottom: 0.35rem;
+  font-size: 10px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.auction-header__title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.auction-header__balance {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.55rem 1rem 0.55rem 0.85rem;
+}
+
+.auction-header__balance-value {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fafafa;
+  transition:
+    color 0.35s ease,
+    text-shadow 0.35s ease;
+}
+
+.auction-header__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(52, 211, 153, 0.18);
+  background: rgba(6, 78, 59, 0.18);
+  padding: 0.55rem 1rem;
+  box-shadow: 0 0 32px rgba(52, 211, 153, 0.06);
+}
+
+.lot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1.25rem;
+}
+
+.lot-card {
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.lot-card:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 0 40px rgba(255, 255, 255, 0.04),
+    0 20px 40px rgba(0, 0, 0, 0.35);
+  transform: translateY(-3px);
+}
+
+.lot-card__image-wrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.lot-card__image {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.lot-card:hover .lot-card__image {
+  transform: scale(1.05);
+}
+
+.lot-card__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 40%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+}
+
+.lot-card__timer {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  padding: 0.35rem 0.65rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.lot-card__body {
+  padding: 1rem 1rem 1.15rem;
+}
+
+.lot-card__title {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.lot-card__author {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.lot-card__bid-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lot-card__bid-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.lot-card__bid-value {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #fafafa;
+  transition:
+    color 0.35s ease,
+    text-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.lot-card__bid-value--user {
+  color: #6ee7b7;
+  text-shadow: 0 0 20px rgba(52, 211, 153, 0.45);
+  animation: bid-pop 0.45s ease;
+}
+
+.lot-card__bid-value--bot {
+  color: #fca5a5;
+  text-shadow: 0 0 20px rgba(248, 113, 113, 0.35);
+  animation: bid-pop 0.45s ease;
+}
+
+.lot-card__bid-value--outbid {
+  color: #f87171;
+  text-shadow: 0 0 24px rgba(239, 68, 68, 0.55);
+  animation: bid-shake 0.5s ease;
+}
+
+.lot-card--flash-user {
+  border-color: rgba(52, 211, 153, 0.35);
+  box-shadow:
+    0 0 32px rgba(52, 211, 153, 0.12),
+    inset 0 0 0 1px rgba(52, 211, 153, 0.08);
+}
+
+.lot-card--flash-bot {
+  border-color: rgba(248, 113, 113, 0.28);
+  box-shadow:
+    0 0 28px rgba(248, 113, 113, 0.1),
+    inset 0 0 0 1px rgba(248, 113, 113, 0.06);
+}
+
+.lot-card--flash-outbid {
+  border-color: rgba(239, 68, 68, 0.45);
+  box-shadow:
+    0 0 40px rgba(239, 68, 68, 0.18),
+    inset 0 0 0 1px rgba(239, 68, 68, 0.12);
+  animation: card-outbid-pulse 0.9s ease;
+}
+
+.lot-card__outbid-banner {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(127, 29, 29, 0.72);
+  backdrop-filter: blur(4px);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fecaca;
+  animation: outbid-banner-in 0.25s ease, outbid-banner-out 0.35s ease 0.65s forwards;
+}
+
+.auction-header__balance-value--up {
+  color: #6ee7b7;
+  text-shadow: 0 0 16px rgba(52, 211, 153, 0.4);
+}
+
+.auction-header__balance-value--down {
+  color: #fca5a5;
+  text-shadow: 0 0 16px rgba(248, 113, 113, 0.35);
+}
+
+@keyframes bid-pop {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.12);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bid-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-4px);
+  }
+
+  40% {
+    transform: translateX(4px);
+  }
+
+  60% {
+    transform: translateX(-3px);
+  }
+
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes card-outbid-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25% {
+    transform: translateY(-2px);
+  }
+
+  50% {
+    transform: translateY(0);
+  }
+
+  75% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes outbid-banner-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes outbid-banner-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.lot-card__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.lot-card__input {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.35);
+  padding: 0.7rem 0.85rem;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 0.8125rem;
+  color: #fafafa;
+  outline: none;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.lot-card__input::placeholder {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.lot-card__input:focus {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04);
+}
+
+.lot-card__bid-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  cursor: pointer;
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.25s ease,
+    border-color 0.3s ease;
+}
+
+.lot-card__bid-button:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  box-shadow:
+    0 0 24px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.lot-card__bid-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.lot-card__feedback {
+  margin-top: 0.55rem;
+  color: rgba(255, 255, 255, 0.45);
+}
